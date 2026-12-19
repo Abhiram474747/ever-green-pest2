@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Evergreen Pest Control & Cleaning Services | Dubai & Sharjah, UAE</title>
-<meta name="description" content="Dubai Municipality approved pest control and cleaning services across Dubai & Sharjah. Free survey, 24/7 response, 7 days a week. Call 04 346 2102.">
+<title>Evergreen Pest Control & Cleaning Services | Dubai, UAE</title>
+<meta name="description" content="Dubai Municipality approved pest control and cleaning services across Dubai. Free survey, 24/7 response, 7 days a week. Call 04 346 2102.">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,6 +38,7 @@ h2,h3,h4,summary{font-weight:500}
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s ease}
 .reveal.from-l{transform:translateX(-70px)}.reveal.from-r{transform:translateX(70px)}.reveal.zoom{transform:scale(.93) translateY(30px)}
 .reveal.in{opacity:1;transform:none}
+.reveal.in.zoom,.reveal.in.from-l,.reveal.in.from-r{transform:none}
 [data-par]{will-change:transform}
 
 /* NAV */
@@ -244,14 +245,16 @@ nav a:hover{color:var(--lime)}
 .areas{padding:120px 0;background:var(--bg);border-top:1px solid var(--line)}
 .areas h2{font-size:clamp(56px,8.5vw,128px);margin-bottom:20px}
 .globeBox{position:relative;max-width:820px;margin:0 auto;touch-action:pan-y}
+.globeBox::before{content:"";position:absolute;left:50%;top:44%;width:64%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(63,200,120,.26),rgba(63,200,120,0) 68%);pointer-events:none}
+#globe{position:relative;will-change:transform}
 #globe{display:block;width:100%;height:clamp(400px,62vw,680px);cursor:grab}
 #globe:active{cursor:grabbing}
 .glegend{display:flex;justify-content:center;gap:22px;margin-top:6px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--ink)}
 .glegend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
-.glegend .d{background:#2f9d62}.glegend .s{background:#fff;border:2px solid #2f9d62}
+.glegend .d{background:#2f9d62}
 .srlist{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(max-width:760px){#globe{height:clamp(330px,96vw,420px)}.areas h2{margin-bottom:6px}}
-.agrid{display:grid;grid-template-columns:1.4fr 1fr;gap:6vw}
+.agrid{display:grid;grid-template-columns:1fr;gap:6vw}
 .agrid h5{font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin-bottom:20px}
 .chips{display:flex;flex-wrap:wrap;gap:9px}
 .chips span{border:1px solid var(--line);padding:9px 17px;font-size:14px;border-radius:99px;transition:.2s}
@@ -474,6 +477,22 @@ h1,h2,h3,h4,summary{color:var(--neon);text-shadow:0 1px 1px rgba(8,70,28,.3),0 0
 .mapFrame{position:relative;border-radius:16px;overflow:hidden;height:380px;background:#dcefd6}
 .mapFrame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media(max-width:760px){.mapCard{padding:14px;border-radius:20px;margin-bottom:38px}.mapFrame{height:300px;border-radius:14px}.mapHead{margin-bottom:14px}.mapHead .btn{width:100%}}
+.biz .sectors{margin:34px 0 34px}
+.biz .btn{display:flex;width:fit-content;margin:0}
+.biz .clients{margin-top:56px;padding-top:30px}
+@media(max-width:760px){.biz .sectors{margin:28px 0 30px}.biz .clients{margin-top:48px;padding-top:26px}.biz{padding-bottom:64px}}
+#bees{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+.bee{position:absolute;left:0;top:0;will-change:transform}
+.bee img{display:block;width:100%;height:auto;filter:drop-shadow(0 9px 6px rgba(40,30,0,.28));animation:beeBuzz .07s linear infinite alternate}
+@keyframes beeBuzz{from{transform:scaleY(1) skewX(0) translateY(0)}to{transform:scaleY(.86) skewX(5deg) translateY(1.5px)}}
+@media(prefers-reduced-motion:reduce){#bees{display:none}}
+.week{padding-top:60px}
+.ratLane{position:relative;overflow:hidden;height:calc(var(--rw,300px)*.402 + 14px);margin-bottom:34px;--lw:1000px;--rw:300px}
+.rat{position:absolute;left:0;bottom:6px;width:var(--rw);height:auto;animation:ratRun 12s linear infinite;filter:drop-shadow(0 8px 5px rgba(70,45,10,.32));will-change:transform;pointer-events:none}
+.ratLane.off .rat{animation-play-state:paused;visibility:hidden}
+@keyframes ratRun{0%{transform:translateX(calc(var(--rw)*-1)) scaleX(1)}46%{transform:translateX(var(--lw)) scaleX(1)}46.01%{transform:translateX(var(--lw)) scaleX(-1)}54%{transform:translateX(var(--lw)) scaleX(-1)}100%{transform:translateX(calc(var(--rw)*-1)) scaleX(-1)}}
+@media(max-width:760px){.week{padding-top:30px}.ratLane{margin-bottom:24px}.rat{animation-duration:9s}}
+@media(prefers-reduced-motion:reduce){.rat{animation:none!important;left:50%;margin-left:calc(var(--rw)/-2)}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.ticker div,.clients div,.cols,.col,.track,.orb,.cleangrid,.btn,.btn::after,.ghost1,.ghost2,.script,.cta .ic,.cta .ic svg{animation:none!important}}
 </style>
 </head>
@@ -523,7 +542,7 @@ h1,h2,h3,h4,summary{color:var(--neon);text-shadow:0 1px 1px rgba(8,70,28,.3),0 0
       <h3>The truth is, a pest problem never waits for a convenient time.</h3>
       <p>And we know that, because every call we take is an emergency to the person making it. A cockroach in the kitchen, termites in the woodwork, a wasp nest on the balcony — it all feels urgent, and it should be handled by someone who treats it that way.</p>
       <p class="hl">The real reason clients stay with us is because we find the root cause, not just the symptom.</p>
-      <p>Evergreen is a Dubai Municipality approved company serving homes, hospitals, restaurants and offices across Dubai &amp; Sharjah. Uniformed technicians, approved products only, and a free survey and quotation every time.</p>
+      <p>Evergreen is a Dubai Municipality approved company serving homes, hospitals, restaurants and offices across Dubai. Uniformed technicians, approved products only, and a free survey and quotation every time.</p>
       <a class="btn" href="#contact">Get a free quote →</a>
     </div>
   </div>
@@ -564,6 +583,7 @@ h1,h2,h3,h4,summary{color:var(--neon);text-shadow:0 1px 1px rgba(8,70,28,.3),0 0
 
 <!-- BIG TITLE -->
 <section class="week" id="why">
+  <div class="ratLane" id="ratLane" aria-hidden="true"><img class="rat" src="rat/rat.webp" width="480" height="193" alt="" decoding="async"></div>
   <span class="the">the</span>
   <h2 class="display reveal">Evergreen<br>Promise</h2>
   <p class="big reveal">Always on. Always approved. Always free to survey.</p>
@@ -645,12 +665,11 @@ h1,h2,h3,h4,summary{color:var(--neon);text-shadow:0 1px 1px rgba(8,70,28,.3),0 0
 <!-- AREAS -->
 <section class="areas" id="areas">
   <div class="wrap">
-    <h2 class="display reveal">Dubai &amp; Sharjah,<br>door to door</h2>
-    <div class="globeBox reveal zoom"><canvas id="globe" role="img" aria-label="A rotating globe with the Dubai and Sharjah areas we serve orbiting around it"></canvas>
-      <div class="glegend"><span><i class="d"></i>Dubai</span><span><i class="s"></i>Sharjah</span></div></div>
+    <h2 class="display reveal">Dubai,<br>door to door</h2>
+    <div class="globeBox reveal zoom"><canvas id="globe" role="img" aria-label="A rotating globe with the Dubai areas we serve orbiting around it"></canvas>
+      <div class="glegend"><span><i class="d"></i>Areas we serve in Dubai</span></div></div>
     <div class="agrid srlist">
       <div class="reveal"><h5>Dubai</h5><div class="chips" id="dubai"></div></div>
-      <div class="reveal"><h5>Sharjah</h5><div class="chips" id="sharjah"></div></div>
     </div>
   </div>
 </section>
@@ -669,7 +688,7 @@ h1,h2,h3,h4,summary{color:var(--neon);text-shadow:0 1px 1px rgba(8,70,28,.3),0 0
       <details><summary>Are your products approved?</summary><p>Yes, by Dubai Municipality and the Ministry of Environment and Water.</p></details>
       <details><summary>Do you offer service contracts?</summary><p>Yes — monthly, bi-monthly or quarterly intervals, on annual or short-term contracts, with free call-backs.</p></details>
       <details><summary>Do you work on Fridays?</summary><p>Yes, we work 7 days a week including Fridays.</p></details>
-      <details><summary>Which areas do you cover?</summary><p>Homes and businesses across Dubai and Sharjah.</p></details>
+      <details><summary>Which areas do you cover?</summary><p>Homes and businesses across Dubai.</p></details>
       <div style="margin-top:44px"><a class="btn" href="#contact">Inquire now →</a></div>
     </div>
   </div>
@@ -709,7 +728,7 @@ h1,h2,h3,h4,summary{color:var(--neon);text-shadow:0 1px 1px rgba(8,70,28,.3),0 0
     </div>
     <div class="fgrid">
       <div><a class="brand" href="#top"><img src="img/logo.png" alt="Evergreen logo"><div class="bn"><b>Ever Green</b><small>Pest Control &amp; Cleaning Services</small><span class="ar" lang="ar" dir="rtl">ايفرجرين لمكافحة الحشرات وخدمات التنظيف</span></div></a>
-        <p style="margin-top:18px;max-width:340px">Dubai Municipality approved pest control and cleaning services across Dubai &amp; Sharjah.</p></div>
+        <p style="margin-top:18px;max-width:340px">Dubai Municipality approved pest control and cleaning services across Dubai.</p></div>
       <div><span class="label lime">Explore</span><ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#areas">Areas</a></li><li><a href="#faq">FAQ</a></li></ul></div>
       <div><span class="label lime">Contact</span><ul><li><a href="tel:+97143462102">04 346 2102</a></li><li><a href="https://wa.me/971504386344" target="_blank" rel="noopener">WhatsApp 050 438 6344</a></li><li><a href="mailto:evergreenpestdubai@gmail.com">evergreenpestdubai@gmail.com</a></li><li><a href="https://www.evergreenpestcontrol.ae">www.evergreenpestcontrol.ae</a></li></ul></div>
     </div>
@@ -717,6 +736,7 @@ h1,h2,h3,h4,summary{color:var(--neon);text-shadow:0 1px 1px rgba(8,70,28,.3),0 0
   </div>
 </footer>
 
+<div id="bees" aria-hidden="true"></div>
 <div id="sheet" role="dialog" aria-modal="true"><div class="sb"></div><div class="sp"><button class="sx" aria-label="Close">×</button><div class="spic"></div><h4></h4><p class="sd"></p><a class="btn"></a></div></div>
 <a class="wa" href="https://wa.me/971504386344?text=Hello%20Evergreen%2C%20I%27d%20like%20to%20book%20a%20pest%20control%20service." target="_blank" rel="noopener" aria-label="WhatsApp">Chat<br>now</a>
 
@@ -774,9 +794,7 @@ const t1=tick.map(x=>`<span>${x} <i>✦</i></span>`).join('');document.getElemen
 const clients=['Aster Clinics','Access Clinics','Jupiter Poly Clinics','Mantra Ayurveda Center',"Dr. Shyam's Ayurveda Centers",'Pathemari Restaurant','Shezan Al Madeena Catering','Paramount Restaurants','Pak Darbar Restaurants','Shahi Mugal Restaurants','Malabar Paradise Restaurant','Jabal Arafa Cafeteria & Restaurant','Noor Al Mamzar Restaurant','Al Mur Real Estate Properties'];
 const t2=clients.map(x=>`<span>${x} <i>✦</i></span>`).join('');document.getElementById('tk2').innerHTML=t2+t2;
 const dubai=['Downtown Dubai','Dubai Marina','JLT','JVC','Business Bay','Al Barsha','Jumeirah','Deira','Bur Dubai','Al Qusais','Mirdif','Al Quoz','International City','Discovery Gardens','Silicon Oasis','Emirates Hills','Arabian Ranches','Dubai Sports City','DAMAC Hills','Meydan','MBR City','Jebel Ali','Karama','Al Rigga'];
-const shj=['Al Nahda','Al Majaz','Al Khan','Al Taawun','Al Qasba','Rolla','Al Mahatta','Abu Shagara','Al Tala City','Al Yarmook','Muwaileh','Al Qulayya','Al Mujarrah','Shargan'];
 document.getElementById('dubai').innerHTML=dubai.map(x=>`<span>${x}</span>`).join('');
-document.getElementById('sharjah').innerHTML=shj.map(x=>`<span>${x}</span>`).join('');
 const allSvc=[...services.map(s=>s[0]),'House Cleaning','Window Cleaning'];
 document.getElementById('svcChecks').innerHTML=allSvc.map(s=>`<label><input type="checkbox" value="${s}"><span>${s}</span></label>`).join('');
 document.getElementById('qf').addEventListener('submit',e=>{e.preventDefault();
@@ -803,69 +821,64 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   walk(p);
   if(p.closest('details')){p.closest('details').addEventListener('toggle',e=>{if(e.target.open)p.classList.add('wr-in')})}
   else wio.observe(p)})}
-// 3D globe with orbiting place names
+// 3D globe with orbiting place names (optimised: cached sprites, static layers, capped DPR)
 (function(){const cv=document.getElementById('globe');if(!cv)return;const ctx=cv.getContext('2d');
- const names=[...document.querySelectorAll('#dubai span')].map(e=>({t:e.textContent,d:1})).concat([...document.querySelectorAll('#sharjah span')].map(e=>({t:e.textContent,d:0})));
- // shuffle deterministically so both emirates mix on every ring
- const mixed=[];const A=names.filter(n=>n.d),B=names.filter(n=>!n.d);let a=0,b=0;while(a<A.length||b<B.length){if(a<A.length)mixed.push(A[a++]);if(a<A.length)mixed.push(A[a++]);if(b<B.length)mixed.push(B[b++])}
- const rings=[{rx:1.25,rz:.0,sp:.62,r:1},{rx:.95,rz:.95,sp:-.5,r:1.1},{rx:1.1,rz:-.9,sp:.72,r:1.2},{rx:.55,rz:.25,sp:-.58,r:1.3}];
- mixed.forEach((m,i)=>{const R=rings[i%rings.length];(R.items=R.items||[]).push(m)});
- rings.forEach(R=>R.items.forEach((m,i)=>{m.ph=i/R.items.length*Math.PI*2;m.ring=R}));
- const sats=[];rings.forEach((R,i)=>{for(let k=0;k<3;k++)sats.push({R,ph:Math.random()*6.28,s:.9+k*.35+i*.1,sz:2+Math.random()*2.2})});
- const pts=[];for(let i=0;i<46;i++){pts.push({la:Math.asin(Math.random()*1.7-.85),lo:Math.random()*6.283,sz:1+Math.random()*2.2})}
- let W=0,H=0,dpr=1,spin=0,vel=0,drag=false,lx=0,t0=performance.now(),run=false,vis=true;
- const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,tilt=.34;
- const size=()=>{dpr=Math.min(devicePixelRatio||1,2);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};
- // rotate helpers
+ const names=[...document.querySelectorAll('#dubai span')].map(e=>e.textContent);
+ const rings=[{rx:1.25,rz:0,sp:.36,r:1},{rx:.95,rz:.95,sp:-.3,r:1.1},{rx:1.1,rz:-.9,sp:.42,r:1.2},{rx:.55,rz:.25,sp:-.34,r:1.3}];
+ const items=names.map((t,i)=>({t,R:rings[i%4]}));rings.forEach(R=>{const m=items.filter(x=>x.R===R);m.forEach((x,i)=>{x.ph=i/m.length*6.2832})});
+ const sats=[];rings.forEach((R,i)=>{for(let k=0;k<2;k++)sats.push({R,ph:k*3.1+i,s:.55+k*.25+i*.06,sz:2+k*1.2})});
+ const dots=[];for(let i=0;i<34;i++)dots.push({la:Math.asin(Math.random()*1.7-.85),lo:Math.random()*6.283,sz:1+Math.random()*2});
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,tilt=.34,TAU=6.2832;
+ let W=0,H=0,dpr=1,u=1,S=1,fs=12,sprites=[],base=null,spin=0,vel=0,drag=false,lx=0,t0=0,run=false,vis=false,small=false,clock=0;
+ const rr=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+ const build=()=>{sprites=names.map(t=>{const c=document.createElement('canvas'),x=c.getContext('2d');x.font='600 '+fs+'px Manrope,system-ui,sans-serif';const w=x.measureText(t).width+fs*1.5,h=fs*2.05,pad=16;
+   c.width=Math.ceil((w+pad*2)*dpr);c.height=Math.ceil((h+pad*2)*dpr);x.scale(dpr,dpr);x.shadowColor='rgba(20,69,42,.3)';x.shadowBlur=12;x.shadowOffsetY=5;rr(x,pad,pad,w,h,h/2);x.fillStyle='#2f9d62';x.fill();
+   x.shadowColor='transparent';x.font='600 '+fs+'px Manrope,system-ui,sans-serif';x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(t,pad+w/2,pad+h/2+fs*.04);return{c,w,h,pad}});
+  base=document.createElement('canvas');base.width=base.height=Math.ceil((S*2+4)*dpr);const b=base.getContext('2d');b.scale(dpr,dpr);const cx=S+2;
+  const g=b.createRadialGradient(cx-S*.35,cx-S*.4,S*.1,cx,cx,S);g.addColorStop(0,'#c9f5d6');g.addColorStop(.35,'#5fd08c');g.addColorStop(.75,'#1f9a58');g.addColorStop(1,'#0d5c34');b.fillStyle=g;b.beginPath();b.arc(cx,cx,S,0,TAU);b.fill();
+  const sh=b.createRadialGradient(cx-S*.3,cx-S*.35,S*.4,cx,cx,S*1.02);sh.addColorStop(0,'rgba(0,40,20,0)');sh.addColorStop(1,'rgba(0,40,20,.4)');b.fillStyle=sh;b.beginPath();b.arc(cx,cx,S,0,TAU);b.fill()};
+ const size=()=>{small=innerWidth<760;dpr=Math.min(devicePixelRatio||1,small?1.5:2);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  fs=Math.max(10,Math.min(13.5,W/52));u=Math.min((W/2-fs*(W<520?5.8:6.6))/1.95,H/2/1.8);S=u*1.02;build()};
  const rotY=(p,a)=>{const c=Math.cos(a),s=Math.sin(a);return[p[0]*c+p[2]*s,p[1],-p[0]*s+p[2]*c]};
  const rotX=(p,a)=>{const c=Math.cos(a),s=Math.sin(a);return[p[0],p[1]*c-p[2]*s,p[1]*s+p[2]*c]};
  const rotZ=(p,a)=>{const c=Math.cos(a),s=Math.sin(a);return[p[0]*c-p[1]*s,p[0]*s+p[1]*c,p[2]]};
  const ringPt=(R,ang,rad)=>{let p=[Math.cos(ang)*rad,0,Math.sin(ang)*rad];p=rotX(p,R.rx);p=rotZ(p,R.rz);return rotX(p,tilt)};
- const proj=(p,u)=>{const k=4.2/(4.2-p[2]);return[W/2+p[0]*u*k,H/2+p[1]*u*k,k]};
- const rr=(x,y,w,h,r)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()};
- function frame(now){const dt=Math.min((now-t0)/1000,.05);t0=now;
-  if(!drag){vel+=(0-vel)*Math.min(dt*1.6,1)}spin+=(.42+vel)*dt;
-  ctx.clearRect(0,0,W,H);const fs0=Math.max(10,Math.min(13.5,W/52)),u=Math.min((W/2-fs0*(W<520?5.8:6.6))/1.95,H/2/1.8),S=u*1.02;      // u = unit length in px
-  const fs=fs0;
-  // halo
-  const hg=ctx.createRadialGradient(W/2,H/2,S*.9,W/2,H/2,S*1.9);hg.addColorStop(0,'rgba(63,200,120,.22)');hg.addColorStop(1,'rgba(63,200,120,0)');ctx.fillStyle=hg;ctx.fillRect(0,0,W,H);
-  const back=[],front=[];
-  // orbit lines
-  rings.forEach(R=>{const rad=R.r*1.5;let prev=null;for(let i=0;i<=72;i++){const q=ringPt(R,i/72*6.2832,rad),P=proj(q,u);if(prev){(q[2]>=0?front:back).push({z:q[2],line:[prev.P,P],a:q[2]>=0?.5:.2})}prev={P}}});
-  // labels
-  rings.forEach(R=>{const rad=R.r*1.5;R.items.forEach(m=>{const ang=m.ph+now/1000*R.sp+spin*.0;const q=ringPt(R,ang,rad),P=proj(q,u);(q[2]>=0?front:back).push({z:q[2],lab:m,P,k:P[2],depth:q[2]})})});
-  sats.forEach(sa=>{const q=ringPt(sa.R,sa.ph+now/1000*sa.s,sa.R.r*1.5),P=proj(q,u);(q[2]>=0?front:back).push({z:q[2],sat:sa,P})});
-  const paint=list=>{list.sort((a,b)=>a.z-b.z);list.forEach(o=>{
-   if(o.line){ctx.strokeStyle='rgba(47,157,98,'+o.a+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(o.line[0][0],o.line[0][1]);ctx.lineTo(o.line[1][0],o.line[1][1]);ctx.stroke()}
-   else if(o.sat){ctx.fillStyle=o.z>=0?'#2fbf71':'rgba(47,191,113,.4)';ctx.beginPath();ctx.arc(o.P[0],o.P[1],o.sat.sz*o.P[2],0,6.283);ctx.fill()}
-   else{const m=o.lab,k=Math.max(.7,Math.min(1.2,o.k)),f=fs*k;ctx.font='600 '+f+'px Manrope,system-ui,sans-serif';const w=ctx.measureText(m.t).width+f*1.5,h=f*2.05;
-    const al=o.z>=0?Math.min(1,.62+o.z*.5):.38;ctx.globalAlpha=al;
-    ctx.save();ctx.shadowColor='rgba(20,69,42,'+(o.z>=0?.28:.1)+')';ctx.shadowBlur=o.z>=0?14*k:4;ctx.shadowOffsetY=o.z>=0?5*k:1;
-    rr(o.P[0]-w/2,o.P[1]-h/2,w,h,h/2);ctx.fillStyle=m.d?'#2f9d62':'#ffffff';ctx.fill();ctx.restore();
-    if(!m.d){ctx.strokeStyle='#2f9d62';ctx.lineWidth=1.6;rr(o.P[0]-w/2,o.P[1]-h/2,w,h,h/2);ctx.stroke()}
-    ctx.fillStyle=m.d?'#fff':'#14452a';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(m.t,o.P[0],o.P[1]+f*.04);ctx.globalAlpha=1}})};
-  paint(back);
-  // globe sphere
-  const g=ctx.createRadialGradient(W/2-S*.35,H/2-S*.4,S*.1,W/2,H/2,S);g.addColorStop(0,'#c9f5d6');g.addColorStop(.35,'#5fd08c');g.addColorStop(.75,'#1f9a58');g.addColorStop(1,'#0d5c34');
-  ctx.fillStyle=g;ctx.beginPath();ctx.arc(W/2,H/2,S,0,6.283);ctx.fill();
-  // wireframe (front side only)
-  ctx.save();ctx.beginPath();ctx.arc(W/2,H/2,S,0,6.283);ctx.clip();ctx.lineWidth=1;
-  const gp=(la,lo)=>{let p=[Math.cos(la)*Math.sin(lo),-Math.sin(la),Math.cos(la)*Math.cos(lo)];p=rotY(p,spin);p=rotX(p,tilt);return p};
-  const gl=(la,lo)=>{const p=gp(la,lo);return[W/2+p[0]*S,H/2+p[1]*S,p[2]]};
-  for(let m=0;m<14;m++){const lo=m/14*6.283;let pv=null;ctx.beginPath();for(let i=0;i<=36;i++){const q=gl(-1.5708+i/36*3.1416,lo);if(pv&&q[2]>0&&pv[2]>0){ctx.moveTo(pv[0],pv[1]);ctx.lineTo(q[0],q[1])}pv=q}ctx.strokeStyle='rgba(255,255,255,.34)';ctx.stroke()}
-  for(let l=-5;l<=5;l++){const la=l/6*1.5708;let pv=null;ctx.beginPath();for(let i=0;i<=48;i++){const q=gl(la,i/48*6.283);if(pv&&q[2]>0&&pv[2]>0){ctx.moveTo(pv[0],pv[1]);ctx.lineTo(q[0],q[1])}pv=q}ctx.strokeStyle='rgba(255,255,255,.28)';ctx.stroke()}
-  pts.forEach(d=>{const q=gl(d.la,d.lo);if(q[2]>0){ctx.fillStyle='rgba(255,255,255,'+(.35+q[2]*.6)+')';ctx.beginPath();ctx.arc(q[0],q[1],d.sz*(.6+q[2]*.5),0,6.283);ctx.fill()}});
-  // shading on the dark limb
-  const sh=ctx.createRadialGradient(W/2-S*.3,H/2-S*.35,S*.4,W/2,H/2,S*1.02);sh.addColorStop(0,'rgba(0,40,20,0)');sh.addColorStop(1,'rgba(0,40,20,.38)');ctx.fillStyle=sh;ctx.fillRect(W/2-S,H/2-S,S*2,S*2);ctx.restore();
-  paint(front);
+ const proj=p=>{const k=4.2/(4.2-p[2]);return[W/2+p[0]*u*k,H/2+p[1]*u*k,k]};
+ const RAD=1.5,SEG=small?48:72,MER=small?10:14,PAR=small?4:5,STEPS=small?24:36;
+ function frame(now){const dt=Math.min((now-t0)/1000,.04);t0=now;clock+=dt;if(!drag)vel+=(0-vel)*Math.min(dt*1.6,1);spin+=(.26+vel)*dt;
+  ctx.clearRect(0,0,W,H);
+  ctx.lineWidth=1;
+  // back-side orbit segments
+  ctx.strokeStyle='rgba(47,157,98,.2)';ctx.beginPath();rings.forEach(R=>{const rad=R.r*RAD;let pv=null;for(let i=0;i<=SEG;i++){const q=ringPt(R,i/SEG*TAU,rad),P=proj(q);if(pv&&q[2]<0&&pv.z<0){ctx.moveTo(pv.P[0],pv.P[1]);ctx.lineTo(P[0],P[1])}pv={P,z:q[2]}}});ctx.stroke();
+  const L=[],Sa=[];rings.forEach(R=>{const rad=R.r*RAD;items.forEach((m,i)=>{if(m.R!==R)return;const q=ringPt(R,m.ph+clock*R.sp,rad),P=proj(q);L.push({z:q[2],i,P})})});
+  sats.forEach(sa=>{const q=ringPt(sa.R,sa.ph+clock*sa.s,sa.R.r*RAD),P=proj(q);Sa.push({z:q[2],P,sz:sa.sz})});
+  L.sort((a,b)=>a.z-b.z);
+  const drawL=(o)=>{const sp=sprites[o.i],k=Math.max(.7,Math.min(1.2,o.P[2])),w=(sp.w+sp.pad*2)*k,h=(sp.h+sp.pad*2)*k;ctx.globalAlpha=o.z>=0?Math.min(1,.62+o.z*.5):.38;ctx.drawImage(sp.c,o.P[0]-w/2,o.P[1]-h/2,w,h)};
+  Sa.forEach(o=>{if(o.z<0){ctx.fillStyle='rgba(47,191,113,.4)';ctx.beginPath();ctx.arc(o.P[0],o.P[1],o.sz*o.P[2],0,TAU);ctx.fill()}});
+  L.forEach(o=>{if(o.z<0)drawL(o)});ctx.globalAlpha=1;
+  // globe
+  ctx.drawImage(base,W/2-S-2,H/2-S-2,S*2+4,S*2+4);
+  ctx.save();ctx.beginPath();ctx.arc(W/2,H/2,S,0,TAU);ctx.clip();
+  const cs=Math.cos(spin),sn=Math.sin(spin),ct=Math.cos(tilt),st=Math.sin(tilt);
+  const gl=(la,lo,o)=>{let x=Math.cos(la)*Math.sin(lo),y=-Math.sin(la),z=Math.cos(la)*Math.cos(lo);const x1=x*cs+z*sn,z1=-x*sn+z*cs;const y2=y*ct-z1*st,z2=y*st+z1*ct;o[0]=W/2+x1*S;o[1]=H/2+y2*S;o[2]=z2};
+  const a=[0,0,0],b=[0,0,0];ctx.strokeStyle='rgba(255,255,255,.3)';ctx.beginPath();
+  for(let m=0;m<MER;m++){const lo=m/MER*TAU;gl(-1.5708,lo,a);for(let i=1;i<=STEPS;i++){gl(-1.5708+i/STEPS*3.1416,lo,b);if(a[2]>0&&b[2]>0){ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1])}a[0]=b[0];a[1]=b[1];a[2]=b[2]}}
+  for(let l=-PAR;l<=PAR;l++){const la=l/(PAR+1)*1.5708;gl(la,0,a);for(let i=1;i<=STEPS*1.3;i++){gl(la,i/(STEPS*1.3)*TAU,b);if(a[2]>0&&b[2]>0){ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1])}a[0]=b[0];a[1]=b[1];a[2]=b[2]}}
+  ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,.75)';dots.forEach(d=>{gl(d.la,d.lo,a);if(a[2]>0){ctx.globalAlpha=.35+a[2]*.6;ctx.beginPath();ctx.arc(a[0],a[1],d.sz*(.6+a[2]*.5),0,TAU);ctx.fill()}});ctx.globalAlpha=1;ctx.restore();
+  // front-side orbit segments, labels
+  ctx.strokeStyle='rgba(47,157,98,.5)';ctx.beginPath();rings.forEach(R=>{const rad=R.r*RAD;let pv=null;for(let i=0;i<=SEG;i++){const q=ringPt(R,i/SEG*TAU,rad),P=proj(q);if(pv&&q[2]>=0&&pv.z>=0){ctx.moveTo(pv.P[0],pv.P[1]);ctx.lineTo(P[0],P[1])}pv={P,z:q[2]}}});ctx.stroke();
+  ctx.fillStyle='#2fbf71';Sa.forEach(o=>{if(o.z>=0){ctx.beginPath();ctx.arc(o.P[0],o.P[1],o.sz*o.P[2],0,TAU);ctx.fill()}});
+  L.forEach(o=>{if(o.z>=0)drawL(o)});ctx.globalAlpha=1;
   if(run)requestAnimationFrame(frame)}
  const start=()=>{if(run||reduce||!vis)return;run=true;t0=performance.now();requestAnimationFrame(frame)};
  const stop=()=>{run=false};
- size();addEventListener('resize',()=>{size();if(!run)frame(performance.now())});
+ size();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{size();if(!run)frame(performance.now())});
+ let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{size();if(!run)frame(performance.now())},120)});
  new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;vis?start():stop()}),{threshold:.05}).observe(cv);
  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
  cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;cv.setPointerCapture(e.pointerId)});
- cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;vel=Math.max(-8,Math.min(8,dx*.18))});
+ cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx;lx=e.clientX;vel=Math.max(-6,Math.min(6,dx*.14))});
  ['pointerup','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>{drag=false}));
  if(reduce)frame(performance.now());
 })();
@@ -927,6 +940,31 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
  dd.addEventListener('change',upd);
  document.addEventListener('click',e=>{if(!dd.contains(e.target))set(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+})();
+// bees: swarm flies across the screen when the services section appears or is tapped
+(function(){const sec=document.getElementById('services'),host=document.getElementById('bees');if(!sec||!host||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const defs=[[1,'R',122],[2,'L',106],[3,'R',99],[4,'L',121],[5,'L',118],[6,'R',127],[7,'R',114],[8,'R',112],[10,'L',120],[11,'R',99],[12,'R',99]];
+ let last=0,busy=0;const rnd=(a,b)=>a+Math.random()*(b-a);
+ function fly(){const now=performance.now();if(now-last<1500||document.hidden)return;last=now;
+  const W=innerWidth,H=innerHeight,small=W<760,count=small?8:defs.length,list=defs.slice().sort(()=>Math.random()-.5).slice(0,count);
+  list.forEach((d,k)=>{const dir=d[1]==='R'?1:-1,w=d[2]*(small?rnd(.42,.62):rnd(.6,.9)),h=w*.78;
+   const el=document.createElement('div');el.className='bee';el.style.width=w+'px';
+   const im=new Image();im.src='bees/b'+d[0]+'.webp';im.alt='';im.decoding='async';im.style.animationDuration=rnd(.05,.09)+'s';el.appendChild(im);host.appendChild(el);
+   const x0=dir>0?-w-60:W+60,x1=dir>0?W+60:-w-60,yb=rnd(H*.14,H*.8),A=rnd(30,small?70:120),f=rnd(1.4,3),ph=rnd(0,6.28),drift=rnd(-H*.25,H*.25),dur=rnd(1500,2500)*(small?.85:1),N=44,fr=[];
+   const P=t=>{const e=t+.06*Math.sin(t*3.14);return[x0+(x1-x0)*e,yb+A*Math.sin(6.283*f*t+ph)+drift*(t-.5)]};
+   for(let i=0;i<=N;i++){const t=i/N,a=P(t),b=P(Math.min(1,t+.02)),c=P(Math.max(0,t-.02));const dx=Math.abs(b[0]-c[0])||1,dy=b[1]-c[1];const ang=dir*Math.atan2(dy,dx)*57.3;
+    fr.push({transform:'translate3d('+a[0].toFixed(1)+'px,'+a[1].toFixed(1)+'px,0) rotate('+ang.toFixed(1)+'deg) scaleX('+(dir>0?1:1)+')',offset:t})}
+   const an=el.animate(fr,{duration:dur,delay:k*rnd(40,110),easing:'linear',fill:'both'});an.onfinish=()=>el.remove()})}
+ let was=false;new IntersectionObserver(es=>es.forEach(e=>{const on=e.isIntersecting&&e.intersectionRatio>=.12;if(on&&!was)setTimeout(fly,250);was=on}),{threshold:[0,.12,.3]}).observe(sec);
+ sec.addEventListener('click',e=>{if(e.target.closest('.col,a,.btn,button,#sheet'))return;fly()});
+ sec.addEventListener('touchend',e=>{if(e.target.closest('.col,a,.btn,button,#sheet'))return;fly()},{passive:true});
+})();
+// rodent running above the Evergreen Promise heading
+(function(){const lane=document.getElementById('ratLane');if(!lane)return;const img=lane.querySelector('.rat');
+ const size=()=>{const w=lane.clientWidth,rw=Math.max(190,Math.min(340,w*(w<760?.5:.24)));lane.style.setProperty('--lw',w+'px');lane.style.setProperty('--rw',rw+'px')};
+ size();addEventListener('resize',size);
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)img.src='rat/poster.webp';
+ new IntersectionObserver(es=>es.forEach(e=>lane.classList.toggle('off',!e.isIntersecting)),{rootMargin:'120px'}).observe(lane);
 })();
 // cleaning cards: endless loop moving right, click to pause / resume
 (function(){const g=document.querySelector('.cleangrid');if(!g)return;const orig=[...g.children];

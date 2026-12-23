@@ -827,6 +827,14 @@ img,video,canvas{max-width:100%}
 #svList li:hover i,#svList li.on i{opacity:1;transform:none}
 #svList li.none{cursor:default;font-weight:600;color:var(--mute);padding:14px}
 @media(max-width:760px){.svsearch{margin-top:20px}.svsearch input{font-size:16px}#svList li{padding:7px 10px 7px 7px}}
+/* search-selected card on desktop: behaves like a hovered card */
+.track{transition:translate .8s cubic-bezier(.22,1,.36,1)}
+.track.pick{z-index:20}.slot.pick{z-index:30}
+@media(hover:hover) and (min-width:761px){
+ .col.pick{width:calc(var(--cw)*2.3)}
+ .col.pick .pic img{transform:scale(1.14)}
+ .col.pick .more{opacity:1;transform:none;clip-path:inset(0);transition-delay:.12s}
+ .col.pick .more .w{opacity:1;transform:none;filter:none;transition-delay:calc(.35s + var(--i)*24ms)}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.ticker div,.cols,.col,.track,.orb,.cleangrid,.btn,.btn::after,.ghost1,.ghost2,.script,.cta .ic,.cta .ic svg{animation:none!important}}
 </style>
 </head>
@@ -1152,8 +1160,19 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
  const open=()=>{render(inp.value);list.hidden=false;inp.setAttribute('aria-expanded','true')};
  const close=()=>{list.hidden=true;inp.setAttribute('aria-expanded','false');act=-1};
  function mark(n){[...list.children].forEach((li,i)=>li.classList.toggle('on',i===n));if(list.children[n]){inp.setAttribute('aria-activedescendant','svo'+n);list.children[n].scrollIntoView({block:'nearest'})}}
- function choose(name){const col=stage.querySelector('.col h4')&&[...stage.querySelectorAll('.col')].find(c=>c.querySelector('h4').textContent===name);
-  inp.value=name;clr.hidden=false;close();inp.blur();if(!col)return;
+ const desk=()=>innerWidth>760&&matchMedia('(hover:hover)').matches;
+ // desktop: freeze the conveyor, bring that card to the middle of the stage and open it exactly like hovering it
+ function release(){stage.classList.remove('held');stage.querySelectorAll('.pick').forEach(e=>e.classList.remove('pick'));stage.querySelectorAll('.track').forEach(t=>{t.style.translate=''})}
+ function deskPick(name){release();stage.classList.add('held');
+  const cols=[...stage.querySelectorAll('.col')].filter(c=>c.querySelector('h4').textContent===name);if(!cols.length)return;
+  const sr=stage.getBoundingClientRect(),mid=sr.top+sr.height/2;let best=null,bd=1e9;
+  cols.forEach(c=>{const r=c.getBoundingClientRect(),d=r.top+r.height/2-mid;if(Math.abs(d)<bd){bd=Math.abs(d);best={c,d}}});
+  const c=best.c,tr=c.closest('.track'),sl=c.closest('.slot');
+  tr.style.translate='0 '+(-best.d).toFixed(1)+'px';tr.classList.add('pick');sl.classList.add('pick');c.classList.add('pick');
+  const dy=mid-innerHeight/2;if(Math.abs(dy)>8)scrollBy({top:dy,behavior:'smooth'})}
+ function choose(name){inp.value=name;clr.hidden=false;close();inp.blur();
+  if(desk()){deskPick(name);return}
+  const col=[...stage.querySelectorAll('.col')].find(c=>c.querySelector('h4').textContent===name);if(!col)return;
   stage.classList.add('held');showSheet(col)}
  inp.addEventListener('focus',open);inp.addEventListener('input',open);
  inp.addEventListener('keydown',e=>{if(list.hidden&&(e.key==='ArrowDown'))open();
@@ -1162,8 +1181,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
   else if(e.key==='Enter'){e.preventDefault();const n=act>=0?shown[act]:shown[0];if(n)choose(n[0])}
   else if(e.key==='Escape')close()});
  list.addEventListener('pointerdown',e=>{const li=e.target.closest('li[data-n]');if(!li)return;e.preventDefault();choose(li.dataset.n)});
- clr.addEventListener('click',()=>{inp.value='';clr.hidden=true;inp.focus();open()});
- document.addEventListener('pointerdown',e=>{if(!e.target.closest('#svSearch'))close()})})();
+ clr.addEventListener('click',()=>{inp.value='';clr.hidden=true;release();inp.focus();open()});
+ document.addEventListener('pointerdown',e=>{if(!e.target.closest('#svSearch'))close();if(!e.target.closest('#svSearch,.col.pick'))release()});
+ addEventListener('keydown',e=>{if(e.key==='Escape')release()})})();
 const tick=['Cockroaches','Termites','Ants','Rodents','Flies','Wasps & Hornets','Bees','Spiders & Beetles','Ticks','Bed Bugs','Mosquitoes','Electronic Fly Killers','Rodent Bait Stations','House Cleaning','Window Cleaning'];
 const t1=tick.map(x=>`<span>${x} <i>✦</i></span>`).join('');document.getElementById('tk1').innerHTML=t1+t1;const t3=tick.slice().reverse().map(x=>`<span>${x} <i>✦</i></span>`).join('');document.getElementById('tk3').innerHTML=t3+t3;
 const dubai=['Downtown Dubai','Dubai Marina','JLT','JVC','Business Bay','Al Barsha','Jumeirah','Deira','Bur Dubai','Al Qusais','Mirdif','Al Quoz','International City','Discovery Gardens','Silicon Oasis','Emirates Hills','Arabian Ranches','Dubai Sports City','DAMAC Hills','Meydan','MBR City','Jebel Ali','Karama','Al Rigga'];

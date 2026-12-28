@@ -8,12 +8,14 @@
 <link rel="icon" href="img/logo-64.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Manrope:wght@300..800&family=Cairo:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@96,75,600;96,75,700;96,75,800&family=Outfit:wght@300..800&family=Cairo:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@96,75,600;96,75,700;96,75,800&family=Outfit:wght@300..800&family=Cairo:wght@600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="image" href="video/poster.webp" type="image/webp" fetchpriority="high">
 <style>
 :root{
   --bg:#ffffff; --bg2:#ffffff; --neon:#10a85a; --ink:#123d2b; --mute:rgba(18,61,43,.84);
   --lime:#1f9660; --green:#1f9660; --teal:#cdeadb; --pine:#e2f5ea; --line:rgba(18,61,43,.14);
-  --display:'Barlow Condensed','Arial Narrow',sans-serif; --body:'Manrope',system-ui,sans-serif; --script:'Cormorant Garamond',Georgia,serif;
+  --display:'Bricolage Grotesque','Arial Narrow',sans-serif; --body:'Outfit',system-ui,sans-serif; --script:'Cormorant Garamond',Georgia,serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip;max-width:100%;-webkit-tap-highlight-color:transparent}
@@ -47,7 +49,7 @@ header.solid{background:rgba(255,255,255,.9);backdrop-filter:blur(12px)}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 4vw;gap:24px}
 .brand{display:flex;align-items:center;gap:12px}
 .brand img{width:72px;height:72px}
-.brand b{font-family:'Manrope','Arial',sans-serif;font-size:23px;letter-spacing:.02em;font-weight:800;text-transform:uppercase;line-height:1;color:#17994f}
+.brand b{font-family:'Outfit','Arial',sans-serif;font-size:23px;letter-spacing:.02em;font-weight:800;text-transform:uppercase;line-height:1;color:#17994f}
 .brand small{display:block;font-size:11px;letter-spacing:0;text-transform:none;color:#17994f;margin-top:3px;font-weight:700;line-height:1.1}
 .brand .ar{display:block;font-family:'Cairo','Segoe UI',Tahoma,sans-serif;font-size:11.5px;font-weight:700;color:#17994f;margin-top:2px;line-height:1.25;direction:rtl;text-align:left;unicode-bidi:isolate}
 nav ul{display:flex;gap:30px;list-style:none}
@@ -118,7 +120,7 @@ nav a:hover{color:var(--lime)}
 .frame{position:relative;aspect-ratio:4/5;background:linear-gradient(160deg,#bde6cf,#e2f5ea);overflow:hidden}
 .frame img{width:100%;height:100%;object-fit:cover}
 .frame.contain img{object-fit:contain;padding:12%}
-.intro .frame{aspect-ratio:3/2;align-self:center;box-shadow:0 24px 50px -26px rgba(20,69,42,.45)}
+.intro .frame{aspect-ratio:1550/1015;align-self:center;box-shadow:0 24px 50px -26px rgba(20,69,42,.45)}
 .intro .frame img{object-position:center}
 .intro h3{font-weight:300;font-size:clamp(30px,3.6vw,50px);line-height:1.12;margin-bottom:26px}
 .intro p{color:var(--mute);margin-bottom:18px}
@@ -480,7 +482,7 @@ h1,h2,h3,h4,summary{color:var(--neon);text-shadow:none;letter-spacing:.2px}
 @media(max-width:760px){.clean .cl .btn{padding:13px 20px;font-size:13.5px;letter-spacing:.02em}}
 /* intro image */
 .intro .frame{border-radius:22px}
-@media(max-width:760px){.intro .frame{border-radius:26px;aspect-ratio:4/3;width:calc(100% - 12px);margin:0 auto;box-shadow:0 18px 34px -20px rgba(20,69,42,.5)}.intro .frame img{border-radius:inherit}}
+@media(max-width:760px){.intro .frame{border-radius:26px;aspect-ratio:1550/1015;width:calc(100% - 12px);margin:0 auto;box-shadow:0 18px 34px -20px rgba(20,69,42,.5)}.intro .frame img{border-radius:inherit}}
 /* business cards */
 .biz{padding:84px 0 70px}
 .biz h2{font-size:clamp(34px,5vw,62px);line-height:1;max-width:760px}
@@ -607,7 +609,7 @@ body.menu-open .wa{opacity:0;pointer-events:none}
  nav li{opacity:0;transform:translateY(18px);transition:opacity .45s ease,transform .6s cubic-bezier(.22,1,.36,1);border-bottom:1px solid rgba(18,61,43,.09)}
  nav li:last-child{border-bottom:0}
  nav.open li{opacity:1;transform:none}
- nav.open li:nth-child(1){transition-delay:.10s}nav.open li:nth-child(2){transition-delay:.15s}nav.open li:nth-child(3){transition-delay:.20s}nav.open li:nth-child(4){transition-delay:.25s}nav.open li:nth-child(5){transition-delay:.30s}nav.open li:nth-child(6){transition-delay:.35s}nav.open li:nth-child(7){transition-delay:.40s}
+ nav.open li:nth-child(1){transition-delay:.10s}nav.open li:nth-child(2){transition-delay:.15s}nav.open li:nth-child(3){transition-delay:.20s}nav.open li:nth-child(4){transition-delay:.25s}nav.open li:nth-child(5){transition-delay:.30s}nav.open li:nth-child(6){transition-delay:.35s}nav.open li:nth-child(7){transition-delay:.40s}nav.open li:nth-child(8){transition-delay:.45s}
  nav a{display:block;padding:17px 6px;font-size:19px;letter-spacing:.12em;color:var(--ink)}
  nav a:active{color:#10a85a;background:#f2faf6}
 }
@@ -661,7 +663,7 @@ footer .wm{opacity:.08;filter:grayscale(.2)}
 .gwm{position:absolute;left:50%;top:50%;width:min(450px,74%);aspect-ratio:1;transform:translate(-50%,-50%);background:url(img/logo-wm.webp) center/contain no-repeat;opacity:.07;pointer-events:none;z-index:0}
 /* ---- wandering cockroaches (video-derived sprite) ---- */
 #roaches{position:fixed;inset:0;z-index:58;pointer-events:none;overflow:hidden;contain:strict}
-.rc{position:absolute;left:0;top:0;width:var(--rw,90px);height:var(--rh,130px);margin:calc(var(--rh,130px)/-2) 0 0 calc(var(--rw,90px)/-2);background:url(roach/sheet.webp?v=2) 0 0/2200% 100% no-repeat;animation:rcWalk .8s steps(22,jump-none) infinite;will-change:transform;opacity:0;pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 3px 3px rgba(20,40,20,.28))}
+.rc{position:absolute;left:0;top:0;width:var(--rw,90px);height:var(--rh,130px);margin:calc(var(--rh,130px)/-2) 0 0 calc(var(--rw,90px)/-2);background:url(roach/sheet.webp?v=3) 0 0/2200% 100% no-repeat;animation:rcWalk .8s steps(22,jump-none) infinite;will-change:transform;opacity:0;pointer-events:auto;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 3px 3px rgba(20,40,20,.28))}
 .rc.go{opacity:1}
 .rc.stop{animation-play-state:paused}
 @keyframes rcWalk{from{background-position-x:0%}to{background-position-x:100%}}
@@ -835,6 +837,51 @@ img,video,canvas{max-width:100%}
  .col.pick .pic img{transform:scale(1.14)}
  .col.pick .more{opacity:1;transform:none;clip-path:inset(0);transition-delay:.12s}
  .col.pick .more .w{opacity:1;transform:none;filter:none;transition-delay:calc(.35s + var(--i)*24ms)}}
+/* ---- gallery ---- */
+.gallery{padding:72px 0 64px;text-align:center}
+.gallery h2{font-size:clamp(60px,10vw,150px);color:var(--neon);margin-bottom:28px}
+.ggrid{display:flex;gap:22px;align-items:flex-start}
+.gshot{--y:0px;--s:1;--d:0;flex:var(--r) 1 0;min-width:0;position:relative;margin:0;padding:9px 9px 0;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 26px 50px -28px rgba(20,69,42,.55);transform:translate3d(0,var(--y),0) scale(var(--s));transform-origin:50% 0}
+.gshot .gpic{display:block;overflow:hidden;border-radius:16px;background:#e6f2eb;aspect-ratio:var(--r)}
+.gshot img{display:block;width:100%;height:100%;object-fit:cover}
+.gshot figcaption{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 8px 14px;color:var(--ink);font:800 12px/1 var(--body);letter-spacing:.2em;text-transform:uppercase}
+.gshot figcaption::before{content:"";width:8px;height:8px;border-radius:50%;background:#2cf08a;box-shadow:0 0 0 4px rgba(44,240,138,.22)}
+.gshot::after{content:"";position:absolute;inset:-1px;border-radius:inherit;background:#0b2a1b;opacity:var(--d);pointer-events:none}
+@media(min-width:761px){.gshot{transition:transform .35s cubic-bezier(.2,.7,.3,1)}}
+@media(hover:hover){.gshot img{transition:transform .8s cubic-bezier(.22,1,.36,1)}.gshot:hover img{transform:scale(1.035)}}
+/* phone: the photos are a deck, the second one slides up over the first as you scroll */
+@media(max-width:760px){.gallery{padding:44px 0 30px}.gallery h2{font-size:clamp(52px,16vw,90px);margin-bottom:18px}
+ .ggrid{flex-direction:column;align-items:stretch;gap:14px}
+ .gshot:first-child{margin-bottom:22px}
+ .gshot{flex:none;width:100%;position:sticky;top:74px;padding:7px 7px 0;border-radius:20px;will-change:transform}
+ .gshot+.gshot{top:96px;z-index:2;box-shadow:0 -18px 40px -18px rgba(10,50,30,.5),0 26px 50px -28px rgba(20,69,42,.55)}
+ .gshot .gpic{aspect-ratio:3/2;border-radius:14px}
+ .gshot figcaption{font-size:11px;padding:12px 8px 13px}
+ .ggrid::after{content:"";height:14vh;margin-top:-14px}}
+@media(prefers-reduced-motion:reduce){.gshot{position:relative!important;top:0!important;transform:none!important}.gshot::after{display:none}.ggrid::after{display:none}}
+/* eight menu links: keep the header on one line */
+#hdr nav a,#hdr .nav .btn{white-space:nowrap}
+@media(min-width:761px) and (max-width:1400px){#hdr .nav ul{gap:clamp(10px,1.3vw,22px)}#hdr nav a{letter-spacing:.06em}}
+/* ---- speed: nothing animates off screen, and phones skip the expensive paint effects ---- */
+.off,.off *,.off *::before,.off *::after{animation-play-state:paused!important}
+@media(max-width:760px){
+ header,header.solid,.hero p.sub,form,.badges span,.sub,.cta{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .btn,.btn::after,.cta .ic{animation:none!important}
+ .btn::after{display:none}
+ .w{filter:none!important;transition-property:opacity,transform!important}
+ .introtxt.wr-in .w{animation-name:wordInM,wordWaveM;will-change:auto}
+ .hero h1.popH .pl:nth-of-type(1){animation-name:popLoopM1;filter:none}
+ .hero h1.popH .pl:nth-of-type(2){animation-name:popLoopM2;filter:none}
+}
+@keyframes wordInM{from{opacity:0;transform:translateY(.45em)}to{opacity:1;transform:none}}
+@keyframes wordWaveM{0%,100%{transform:scale(1)}40%{transform:scale(1.055)}}
+@keyframes popLoopM1{0%{opacity:0;transform:translateY(46px) scale(.72)}26%{opacity:1;transform:translateY(-4px) scale(1.05)}37%,90%{opacity:1;transform:none}97%,100%{opacity:0;transform:translateY(-6px) scale(.98)}}
+@keyframes popLoopM2{0%,15%{opacity:0;transform:translateY(46px) scale(.72)}41%{opacity:1;transform:translateY(-4px) scale(1.05)}52%,90%{opacity:1;transform:none}97%,100%{opacity:0;transform:translateY(-6px) scale(.98)}}
+/* why-evergreen ring: smaller cards so the ring fits a phone */
+@media(max-width:760px){.orbitSec{padding:28px 0 30px}.orbit{height:280px}
+ .oc{width:188px;height:172px;margin:-86px 0 0 -94px;padding:16px 17px;gap:6px;border-radius:18px;will-change:transform}
+ .oc.st b{font-size:46px}.oc.st span{font-size:11px;letter-spacing:.1em;line-height:1.5}
+ .oc.ft::before{left:17px;width:36px;height:4px}.oc.ft h4{font-size:16.5px}.oc.ft p{font-size:12px;line-height:1.5}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.ticker div,.cols,.col,.track,.orb,.cleangrid,.btn,.btn::after,.ghost1,.ghost2,.script,.cta .ic,.cta .ic svg{animation:none!important}}
 </style>
 </head>
@@ -850,6 +897,7 @@ img,video,canvas{max-width:100%}
       <li><a href="#process">Process</a></li>
       <li><a href="#why">Why Us</a></li>
       <li><a href="#areas">Areas</a></li>
+      <li><a href="#gallery">Gallery</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul></nav>
@@ -859,7 +907,7 @@ img,video,canvas{max-width:100%}
 
 <!-- HERO -->
 <section class="hero">
-  <div class="vbg" aria-hidden="true"><video id="hv" autoplay muted loop playsinline preload="auto" poster="video/poster.jpg?v=3" disablepictureinpicture><source src="video/hero-mobile.mp4?v=3" type="video/mp4" media="(max-width:760px)"><source src="video/hero.mp4?v=3" type="video/mp4"></video><div class="vwash"></div></div>
+  <div class="vbg" aria-hidden="true"><video id="hv" autoplay muted loop playsinline preload="auto" poster="video/poster.webp" disablepictureinpicture><source src="video/hero-mobile.mp4?v=4" type="video/mp4" media="(max-width:760px)"><source src="video/hero.mp4?v=3" type="video/mp4"></video><div class="vwash"></div></div>
   <img loading="lazy" decoding="async" class="ghost1" src="img/roach-top.webp" alt="" aria-hidden="true">
   <img loading="lazy" decoding="async" class="ghost2" src="img/roach-dead.webp" alt="" aria-hidden="true">
   <div class="wrap">
@@ -878,7 +926,7 @@ img,video,canvas{max-width:100%}
 <!-- INTRO -->
 <section class="intro" id="about">
   <div class="wrap split">
-    <div class="frame reveal"><img loading="lazy" decoding="async" src="img/intro.jpg" alt="Evergreen technicians disinfecting a home"></div>
+    <div class="frame reveal"><img src="img/intro-860.webp" srcset="img/intro-560.webp 560w, img/intro-860.webp 860w, img/intro-1280.webp 1280w" sizes="(max-width:760px) 92vw, 46vw" width="1550" height="1015" loading="lazy" decoding="async" alt="Ever Green technicians treating a kitchen floor under a rug"></div>
     <div class="introtxt">
       <h3>The truth is, a pest problem never waits for a convenient time.</h3>
       <p>And we know that, because every call we take is an emergency to the person making it. A cockroach in the kitchen, termites in the woodwork, a wasp nest on the balcony — it all feels urgent, and it should be handled by someone who treats it that way.</p>
@@ -928,7 +976,7 @@ img,video,canvas{max-width:100%}
 
 <!-- BIG TITLE -->
 <section class="week" id="why">
-  <div class="ratLane" id="ratLane" aria-hidden="true"><img class="rat" src="rat/rat.webp" width="480" height="193" alt="" decoding="async"></div>
+  <div class="ratLane" id="ratLane" aria-hidden="true"><img class="rat" src="rat/rat.webp" width="480" height="193" alt="" loading="lazy" decoding="async"></div>
   <span class="the">the</span>
   <h2 class="display reveal">Evergreen<br>Promise</h2>
   <p class="big reveal">Always on. Always approved. Always free to survey.</p>
@@ -1019,6 +1067,16 @@ img,video,canvas{max-width:100%}
 </section>
 
 <!-- FAQ -->
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <h2 class="display reveal">Gallery</h2>
+    <div class="ggrid">
+      <figure class="gshot" style="--r:1.3333"><span class="gpic"><img src="img/gallery-office-720.webp" srcset="img/gallery-office-720.webp 720w, img/gallery-office-1440.webp 1440w" sizes="(max-width:760px) 92vw, 46vw" width="1440" height="1080" loading="lazy" decoding="async" alt="Ever Green Pest Control and Cleaning Services office front with signboard and glass entrance"></span><figcaption>Our office</figcaption></figure>
+      <figure class="gshot" style="--r:1.5000"><span class="gpic"><img src="img/gallery-team-720.webp" srcset="img/gallery-team-720.webp 720w, img/gallery-team-1440.webp 1440w" sizes="(max-width:760px) 92vw, 46vw" width="1440" height="960" loading="lazy" decoding="async" alt="Seven Ever Green technicians in uniform standing in front of service vans"></span><figcaption>Our team</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="faq" id="faq">
   <div class="wrap grid">
     <h2 class="display">Frequently asked questions</h2>
@@ -1073,7 +1131,7 @@ img,video,canvas{max-width:100%}
     <div class="fgrid">
       <div><a class="brand" href="#top"><img src="img/logo.webp" width="54" height="54" alt="Evergreen logo" loading="lazy" decoding="async"><div class="bn"><b>Ever Green</b><small>Pest Control &amp; Cleaning Services</small><span class="ar" lang="ar" dir="rtl">ايفرجرين لمكافحة الحشرات وخدمات التنظيف</span></div></a>
         <p style="margin-top:18px;max-width:340px">Dubai Municipality approved pest control and cleaning services across Dubai.</p></div>
-      <div><span class="label lime">Explore</span><ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#areas">Areas</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><span class="label lime">Explore</span><ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#areas">Areas</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#faq">FAQ</a></li></ul></div>
       <div><span class="label lime">Contact</span><ul><li><a href="tel:+97143462102">04 346 2102</a></li><li><a href="https://wa.me/971504386344" target="_blank" rel="noopener">WhatsApp 050 438 6344</a></li><li><a href="mailto:evergreenpestdubai@gmail.com">evergreenpestdubai@gmail.com</a></li><li><a href="https://www.evergreenpestcontrol.ae">www.evergreenpestcontrol.ae</a></li></ul></div>
     </div>
     <div class="copy"><span>© 2026 Evergreen Pest Control &amp; Cleaning Services. All rights reserved.</span><a href="#top">Back to top ↑</a></div>
@@ -1087,16 +1145,16 @@ img,video,canvas{max-width:100%}
 <script>
 const WA='971504386344';
 const services=[
- ['Cockroaches','pests/cockroaches.webp?v=7','Gel baits that stay effective up to three months.'],
- ['Termites','pests/termites.webp?v=7','Detection, treatment and follow-up protection.'],
- ['Ants','pests/ants.webp?v=7','Colony-level treatment, not just surface sprays.'],
- ['Rodents','pests/rodents.webp?v=7','Bait stations, proofing and monitoring.'],
- ['Flies','pests/flies.webp?v=7','Control plus electronic fly killers.'],
- ['Wasps & Hornets','pests/wasps.webp?v=7','Safe nest removal, balconies to rooftops.'],
- ['Bees','pests/bees.webp?v=7','Careful removal and prevention.'],
- ['Spiders & Beetles','pests/spiders.webp?v=7','Treating hiding spots and entry points.'],
- ['Ticks','pests/ticks.webp?v=7','Safe treatment for homes and pet areas.'],
- ['Bed Bugs','pests/bedbugs.webp?v=7','Thorough treatment with follow-up visits.'],
+ ['Cockroaches','pests/cockroaches.webp?v=8','Gel baits that stay effective up to three months.'],
+ ['Termites','pests/termites.webp?v=8','Detection, treatment and follow-up protection.'],
+ ['Ants','pests/ants.webp?v=8','Colony-level treatment, not just surface sprays.'],
+ ['Rodents','pests/rodents.webp?v=8','Bait stations, proofing and monitoring.'],
+ ['Flies','pests/flies.webp?v=8','Control plus electronic fly killers.'],
+ ['Wasps & Hornets','pests/wasps.webp?v=8','Safe nest removal, balconies to rooftops.'],
+ ['Bees','pests/bees.webp?v=8','Careful removal and prevention.'],
+ ['Spiders & Beetles','pests/spiders.webp?v=8','Treating hiding spots and entry points.'],
+ ['Ticks','pests/ticks.webp?v=8','Safe treatment for homes and pet areas.'],
+ ['Bed Bugs','pests/bedbugs.webp?v=8','Thorough treatment with follow-up visits.'],
  ['Cleaning & Disinfection','pests/cleaning.webp','Sanitisation for homes and businesses.']
 ];
 const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
@@ -1184,6 +1242,21 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
  clr.addEventListener('click',()=>{inp.value='';clr.hidden=true;release();inp.focus();open()});
  document.addEventListener('pointerdown',e=>{if(!e.target.closest('#svSearch'))close();if(!e.target.closest('#svSearch,.col.pick'))release()});
  addEventListener('keydown',e=>{if(e.key==='Escape')release()})})();
+// gallery: scroll-linked rise of the second photo (phone: it slides up over the first)
+(function(){const g=document.querySelector('.ggrid');if(!g||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const [a,b]=g.querySelectorAll('.gshot');let on=false,q=false;const c=v=>Math.max(0,Math.min(1,v));
+ function run(){q=false;
+  if(innerWidth<=760){const at=a.getBoundingClientRect().top,bt=b.getBoundingClientRect().top,off=22,full=a.offsetHeight+36-off;
+   const p=c(1-(bt-at-off)/full);a.style.setProperty('--s',(1-.065*p).toFixed(4));a.style.setProperty('--d',(.28*p).toFixed(3));
+   a.style.setProperty('--y','0px');b.style.setProperty('--y','0px')}
+  else{const p=c((innerHeight-g.getBoundingClientRect().top)/(innerHeight*.8)),e=1-Math.pow(1-p,2);
+   a.style.setProperty('--y',((1-e)*40).toFixed(1)+'px');b.style.setProperty('--y',((1-e)*140).toFixed(1)+'px');a.style.setProperty('--s','1');a.style.setProperty('--d','0')}}
+ const queue=()=>{if(on&&!q){q=true;requestAnimationFrame(run)}};
+ new IntersectionObserver(x=>{on=x[0].isIntersecting;queue()},{rootMargin:'200px 0px'}).observe(g);
+ addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);run()})();
+// pause every CSS animation in a section while it is off screen
+if('IntersectionObserver'in window){const oio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)),{rootMargin:'160px 0px'});
+ document.querySelectorAll('section,.ribbons,footer').forEach(e=>oio.observe(e))}
 const tick=['Cockroaches','Termites','Ants','Rodents','Flies','Wasps & Hornets','Bees','Spiders & Beetles','Ticks','Bed Bugs','Mosquitoes','Electronic Fly Killers','Rodent Bait Stations','House Cleaning','Window Cleaning'];
 const t1=tick.map(x=>`<span>${x} <i>✦</i></span>`).join('');document.getElementById('tk1').innerHTML=t1+t1;const t3=tick.slice().reverse().map(x=>`<span>${x} <i>✦</i></span>`).join('');document.getElementById('tk3').innerHTML=t3+t3;
 const dubai=['Downtown Dubai','Dubai Marina','JLT','JVC','Business Bay','Al Barsha','Jumeirah','Deira','Bur Dubai','Al Qusais','Mirdif','Al Quoz','International City','Discovery Gardens','Silicon Oasis','Emirates Hills','Arabian Ranches','Dubai Sports City','DAMAC Hills','Meydan','MBR City','Jebel Ali','Karama','Al Rigga'];
@@ -1222,7 +1295,7 @@ document.querySelectorAll('section:not(.hero),footer').forEach(e=>{const i=docum
 (function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const box=document.getElementById('roaches');if(!box)return;
  const rnd=(a,b)=>a+Math.random()*(b-a);let alive=0,timer=0;
  const edgePt=(side,V,H,m)=>side===0?[rnd(0,V.w),-m]:side===1?[V.w+m,rnd(0,V.h)]:side===2?[rnd(0,V.w),V.h+m]:[-m,rnd(0,V.h)];
- function spawn(){if(document.hidden||alive>=3)return;alive++;
+ function spawn(){if(document.hidden||alive>=(innerWidth<760?1:3))return;alive++;
   const V={w:innerWidth,h:innerHeight},mob=V.w<760,rh=mob?100:130,m=rh*.8;
   const side=(Math.random()<.55?(Math.random()<.5?2:0):(Math.random()<.5?1:3));
   let side2=(side+2)%4;if(Math.random()<.3)side2=(side+1+(Math.random()<.5?0:2))%4;
@@ -1267,9 +1340,9 @@ document.querySelectorAll('section:not(.hero),footer').forEach(e=>{const i=docum
  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,tilt=.34,TAU=6.2832;
  let W=0,H=0,dpr=1,u=1,S=1,fs=12,sprites=[],base=null,spin=0,vel=0,drag=false,lx=0,t0=0,run=false,vis=false,small=false,clock=0;
  const rr=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
- const build=()=>{sprites=names.map(t=>{const c=document.createElement('canvas'),x=c.getContext('2d');x.font='600 '+fs+'px Manrope,system-ui,sans-serif';const w=x.measureText(t).width+fs*1.5,h=fs*2.05,pad=16;
+ const build=()=>{sprites=names.map(t=>{const c=document.createElement('canvas'),x=c.getContext('2d');x.font='600 '+fs+'px Outfit,system-ui,sans-serif';const w=x.measureText(t).width+fs*1.5,h=fs*2.05,pad=16;
    c.width=Math.ceil((w+pad*2)*dpr);c.height=Math.ceil((h+pad*2)*dpr);x.scale(dpr,dpr);x.shadowColor='rgba(20,69,42,.3)';x.shadowBlur=12;x.shadowOffsetY=5;rr(x,pad,pad,w,h,h/2);x.fillStyle='#1f9a5f';x.fill();
-   x.shadowColor='transparent';x.font='600 '+fs+'px Manrope,system-ui,sans-serif';x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(t,pad+w/2,pad+h/2+fs*.04);return{c,w,h,pad}});
+   x.shadowColor='transparent';x.font='600 '+fs+'px Outfit,system-ui,sans-serif';x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(t,pad+w/2,pad+h/2+fs*.04);return{c,w,h,pad}});
   base=document.createElement('canvas');base.width=base.height=Math.ceil((S*2+4)*dpr);const b=base.getContext('2d');b.scale(dpr,dpr);const cx=S+2;
   const g=b.createRadialGradient(cx-S*.35,cx-S*.4,S*.1,cx,cx,S);g.addColorStop(0,'#c9f5d6');g.addColorStop(.35,'#5fd08c');g.addColorStop(.75,'#1f9a58');g.addColorStop(1,'#0d5c34');b.fillStyle=g;b.beginPath();b.arc(cx,cx,S,0,TAU);b.fill();
   const sh=b.createRadialGradient(cx-S*.3,cx-S*.35,S*.4,cx,cx,S*1.02);sh.addColorStop(0,'rgba(0,40,20,0)');sh.addColorStop(1,'rgba(0,40,20,.4)');b.fillStyle=sh;b.beginPath();b.arc(cx,cx,S,0,TAU);b.fill()};
@@ -1363,10 +1436,10 @@ document.querySelectorAll('section:not(.hero),footer').forEach(e=>{const i=docum
 // why: orbiting cards (round motion, blurred cards behind)
 (function(){const box=document.getElementById('orbit');if(!box)return;const cs=[...box.querySelectorAll('.oc')],N=cs.length,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
  let ang=0,vel=0,down=false,lx=0,run=false,vis=false,t0=0;const SPEED=.34;
- const draw=()=>{const W=box.clientWidth,Rx=Math.min(W*.46,520);
-  cs.forEach((c,i)=>{const a=ang+i/N*6.2832,z=Math.cos(a),d=(z+1)/2,x=Math.sin(a)*Rx,y=-(1-d)*74,sc=.58+.42*d,bl=Math.round((1-d)*9)/2;
+ const draw=()=>{const W=box.clientWidth,mob=innerWidth<=760,Rx=mob?W*.3:Math.min(W*.46,520);
+  cs.forEach((c,i)=>{const a=ang+i/N*6.2832,z=Math.cos(a),d=(z+1)/2,x=Math.sin(a)*Rx,y=-(1-d)*(mob?56:74),sc=.58+.42*d,bl=mob?0:Math.round((1-d)*9)/2;
    c.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) scale('+sc.toFixed(3)+')';
-   c.style.filter=bl>.4?'blur('+bl+'px)':'none';c.style.opacity=(.38+.62*d).toFixed(2);c.style.zIndex=Math.round(d*100)})};
+   c.style.filter=bl>.4?'blur('+bl+'px)':'none';c.style.opacity=(mob?Math.min(1,.1+d*d*1.1):.38+.62*d).toFixed(2);c.style.zIndex=Math.round(d*100)})};
  const frame=now=>{const dt=Math.min((now-t0)/1000,.05);t0=now;if(!down){vel+=(0-vel)*Math.min(dt*2,1);ang+=(SPEED+vel)*dt}draw();if(run)requestAnimationFrame(frame)};
  const start=()=>{if(run||reduce||!vis)return;run=true;t0=performance.now();requestAnimationFrame(frame)};
  box.addEventListener('pointerdown',e=>{down=true;lx=e.clientX;box.setPointerCapture(e.pointerId)});

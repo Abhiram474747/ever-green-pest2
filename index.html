@@ -882,6 +882,36 @@ img,video,canvas{max-width:100%}
  .oc{width:188px;height:172px;margin:-86px 0 0 -94px;padding:16px 17px;gap:6px;border-radius:18px;will-change:transform}
  .oc.st b{font-size:46px}.oc.st span{font-size:11px;letter-spacing:.1em;line-height:1.5}
  .oc.ft::before{left:17px;width:36px;height:4px}.oc.ft h4{font-size:16.5px}.oc.ft p{font-size:12px;line-height:1.5}}
+/* desktop: small "Dubai" badge sitting centred just above the heading */
+@media(min-width:761px){
+ .hero h1.popH{display:flex;flex-direction:column;align-items:center}
+ .hero h1.popH br{display:none}
+ .hero h1.popH .script{position:relative!important;order:-1;left:auto;right:auto;top:auto;margin:0 auto 18px!important;font-size:12px;letter-spacing:.3em;gap:.6em;padding:.65em .9em .65em 1.05em}
+}
+/* hero heading and sub-line in white, with a dark green edge so they stay readable on the bright video */
+.hero h1.popH .pl{color:#fff!important;-webkit-text-fill-color:#fff!important;-webkit-text-stroke:2.6px #0b5a34;paint-order:stroke fill;text-shadow:0 3px 14px rgba(3,30,17,.45)!important}
+.hero h2.popS,.hero h2.popS .pw{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.hero h2.popS .pw{-webkit-text-stroke:2.4px #0b5a34!important;paint-order:stroke fill;text-shadow:0 2px 8px rgba(3,30,17,.5)!important}
+@media(max-width:760px){.hero h1.popH .pl{-webkit-text-stroke-width:2.2px}}
+/* hero trust points: icon cards, 4 across on desktop, neat 2x2 on phones */
+.hero .badges{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;width:min(940px,100%);margin:28px auto 0!important;padding:0}
+.hero .badges span{display:flex;align-items:center;justify-content:flex-start;gap:11px;margin:0;padding:10px 14px 10px 10px;text-align:left;white-space:normal;font:700 13.5px/1.3 var(--body);letter-spacing:0;color:#0b2e1f;background:rgba(255,255,255,.94)!important;border:1px solid rgba(16,168,90,.28);border-radius:18px;box-shadow:0 14px 28px -18px rgba(6,60,34,.6),inset 0 1px 0 #fff;transition:transform .3s,box-shadow .3s}
+.hero .badges span::before{content:"";flex:none;width:38px;height:38px;border-radius:12px;background:var(--bi) center/21px no-repeat,linear-gradient(135deg,#22d676,#0a7f45);box-shadow:0 8px 14px -8px rgba(10,127,69,.9)}
+.hero .badges span:nth-child(1){--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%278.5%27/%3E%3Cpath%20d%3D%27M12%207.5V12l3%202%27/%3E%3C/svg%3E")}
+.hero .badges span:nth-child(2){--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203%205%206v5c0%204.6%203%208.3%207%2010%204-1.700%207-5.400%207-10V6z%27/%3E%3Cpath%20d%3D%27m8.8%2012%202.3%202.3%204.2-4.4%27/%3E%3C/svg%3E")}
+.hero .badges span:nth-child(3){--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%2019c0-9%205-14%2015-14%200%2010-5%2015-12%2014.5%27/%3E%3Cpath%20d%3D%27M4%2021c2.5-6%206-9%2010-11%27/%3E%3C/svg%3E")}
+.hero .badges span:nth-child(4){--bi:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%2021V6l8-3v18%27/%3E%3Cpath%20d%3D%27M12%209h8v12%27/%3E%3Cpath%20d%3D%27M3%2021h18M7.5%209h1M7.5%2013h1M7.5%2017h1M16%2013h1M16%2017h1%27/%3E%3C/svg%3E")}
+.hero .badges.in span{animation:bdgIn .6s cubic-bezier(.22,1,.36,1) backwards}
+.hero .badges.in span:nth-child(2){animation-delay:.08s}.hero .badges.in span:nth-child(3){animation-delay:.16s}.hero .badges.in span:nth-child(4){animation-delay:.24s}
+@keyframes bdgIn{from{opacity:0;transform:translateY(18px) scale(.96)}}
+@media(hover:hover){.hero .badges span:hover{transform:translateY(-4px);box-shadow:0 20px 34px -18px rgba(6,60,34,.7),inset 0 1px 0 #fff}}
+@media(max-width:860px){.hero .badges{grid-template-columns:repeat(2,minmax(0,1fr));width:min(400px,100%);gap:10px;margin-top:22px!important}
+ .hero .badges span{font-size:12.5px;gap:9px;padding:8px 9px 8px 8px;border-radius:16px}
+ .hero .badges span::before{width:34px;height:34px;border-radius:11px;background-size:19px,auto}}
+/* cleaning cards: matching 3:2 pictures, so the window photo shows in full */
+.clean .cl .pic{height:auto!important;aspect-ratio:3/2}
+.clean .cl .pic img{display:block}
+.clean .cl .pic img.winpic{object-position:50% 20%;transform:none!important;will-change:auto}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.ticker div,.cols,.col,.track,.orb,.cleangrid,.btn,.btn::after,.ghost1,.ghost2,.script,.cta .ic,.cta .ic svg{animation:none!important}}
 </style>
 </head>
@@ -963,7 +993,7 @@ img,video,canvas{max-width:100%}
     </div>
     </div>
     <div class="orb"><div class="cl">
-      <div class="pic"><img loading="lazy" decoding="async" src="img/clean-window.webp" alt="Window cleaning"></div>
+      <div class="pic"><img class="winpic" src="img/window-735.webp" srcset="img/window-480.webp 480w, img/window-735.webp 735w" sizes="(max-width:760px) 90vw, 420px" width="735" height="490" loading="lazy" decoding="async" alt="Cleaner washing a glass facade with a squeegee and washer"></div>
       <div class="txt introtxt"><h3>Window<br>Cleaning</h3>
         <p>Residential, high-rise and commercial facades cleaned with pure-water technology and non-toxic agents by insured technicians. Same-day service subject to availability.</p>
         <ul><li>Balconies &amp; sliding doors</li><li>Window tracks &amp; screens</li><li>Skylights &amp; solar panels</li><li>Post-construction</li></ul>
